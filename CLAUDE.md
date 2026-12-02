@@ -39,3 +39,6 @@ No aparece en el registro de entradas del portal de los últimos 60 días (al 21
 - Los mensajes de falta de permiso nombran a una persona con texto fijo: deben pasar a "Datos e IA".
 - La tabla de archivos heredados menciona "tablero VINCE" (origen antiguo).
 - Time and Action usa los mismos clientes (`pc_clientes`).
+
+## Botones por persona (desde el 02/12/2026)
+Bloque `lives-botones` (id `lsBotJs`) en `carga.html`, `index.html`; cada pantalla declara sus botones en `window.LS_BOT`. Códigos `PCL-` en `registra_herramientas` (modo `boton`); quién los tiene, en `bot_permisos`; puerta `bot_api`. Se manejan en el Administrador de usuarios. Mientras `libre_hoy` sea verdadero solo anotan el uso, no bloquean. Es candado de pantalla: lo que guarda conserva además su permiso. Si se cambia el texto, id u `onclick` de un botón, revisar su selector.
