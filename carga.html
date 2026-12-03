@@ -1121,8 +1121,8 @@ function procesar(file){
 function subir(files){
   if (!files || !files.length || !ST.sig) return;
   sinError();
-  var l = [].slice.call(files), i = 0;
-  (function sig(){ if (i >= l.length){ historial(); return; } procesar(l[i++]).then(sig); })();
+  var l = [].slice.call(files), i = 0; ST.subiendo = true;
+  (function sig(){ if (i >= l.length){ ST.subiendo = false; historial(); return; } procesar(l[i++]).then(sig); })();
 }
 
 /* ============================================================== eventos */
@@ -1138,6 +1138,8 @@ fi.addEventListener('change', function(){ subir(fi.files); fi.value = ''; });
 ['dragenter', 'dragover'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); if (ST.puede) dz.classList.add('over'); }); });
 ['dragleave', 'drop'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('over'); }); });
 dz.addEventListener('drop', function(e){ if (ST.puede && e.dataTransfer.files.length) subir(e.dataTransfer.files); });
+/* trabajo sin guardar: lo consulta la ventana que abre esta pantalla y el aviso de versión */
+window.lsTrabajoPendiente = function(){ return !!ST.subiendo; };
 iniciar();
 })();
 
